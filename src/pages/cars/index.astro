@@ -36,8 +36,8 @@ const jsonLd = [{
       <a href="/">Home</a><span aria-hidden="true">/</span>
       <span aria-current="page">Get the Cars</span>
     </nav>
-    <ChapterHead n="03" title="Get the Cars" figure="11 guides" line="Vehicle guides are what players search for by exact name, and they are the channel's most-watched work. The Steal Every Car register runs in view order: start at the top and take them in sequence. Open any car for the full method." />
-    <div class="reveal">
+    <ChapterHead n="03" title="Get the Cars" figure="11 guides" count={{ to: 11, suffix: ' guides' }} line="Vehicle guides are what players search for by exact name, and they are the channel's most-watched work. The Steal Every Car register runs in view order: start at the top and take them in sequence. Open any car for the full method." />
+    <div class="stagger">
       {vehicles.map((v) => (
         <div class="register-row">
           <div style="display:flex;align-items:baseline;gap:1rem;">

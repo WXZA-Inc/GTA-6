@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ChapterHead from '../../components/ChapterHead.astro';
-import { CHANNEL, STEMS, PLAYLISTS } from '../../data/site';
+import { CHANNEL, STEMS, PLAYLISTS, playlist } from '../../data/site';
 import counts from '../../data/counts.json';
 import latest from '../../data/latest.json';
 
@@ -25,21 +25,21 @@ const catLabel = (c: string) => c.replace(/-/g, ' ');
       <a href="/">Home</a><span aria-hidden="true">/</span>
       <span aria-current="page">Watch WASTED</span>
     </nav>
-    <ChapterHead n="07" title="Watch WASTED" figure={`${counts.postedTotal} Shorts`} line="This manual is the printed edition of the WASTED channel. Every Short is a numbered episode of a named series, and every register in these chapters is an episode first. WASTED posts GTA 6 tips, answers and secrets from Leonida every day. Subscribe so you do not miss the next one." />
+    <ChapterHead n="07" title="Watch WASTED" figure={`${counts.postedTotal} Shorts`} count={{ to: counts.postedTotal, suffix: ' Shorts' }} line="This manual is the printed edition of the WASTED channel. Every Short is a numbered episode of a named series, and every register in these chapters is an episode first. WASTED posts GTA 6 tips, answers and secrets from Leonida every day. Subscribe so you do not miss the next one." />
     <a href={CHANNEL} target="_blank" rel="noreferrer" class="btn-juice big reveal">Watch WASTED on YouTube</a>
 
     <h2 class="reveal" style="margin-top:4rem;font-size:1.5rem;font-weight:900;">The series</h2>
-    <div class="reveal" style="margin-top:1rem;">
+    <div class="stagger" style="margin-top:1rem;">
       {STEMS.map((s) => (
         <div class="register-row">
           <p style="font-size:1.125rem;font-weight:700;">{s.name}</p>
-          <span style="font-size:0.875rem;color:var(--muted-on-skin);">{s.line}</span>
+          <span style="font-size:0.875rem;color:var(--muted-on-skin);">{s.what}</span>
         </div>
       ))}
     </div>
 
     <h2 class="reveal" style="margin-top:4rem;font-size:1.5rem;font-weight:900;">Latest episodes</h2>
-    <div class="reveal" style="margin-top:1rem;">
+    <div class="stagger" style="margin-top:1rem;">
       {latest.map((e: any) => (
         <div class="register-row">
           <div>
@@ -57,9 +57,9 @@ const catLabel = (c: string) => c.replace(/-/g, ' ');
     <h2 class="reveal" style="margin-top:4rem;font-size:1.5rem;font-weight:900;">The playlists</h2>
     <div class="grid-cards cols-3" style="margin-top:1.5rem;">
       {PLAYLISTS.map((pl) => (
-        <a href={pl.href} target="_blank" rel="noreferrer" class="plate reveal" style="text-decoration:none;padding:1.25rem;background:var(--skin-2);">
+        <a href={playlist(pl.id)} target="_blank" rel="noreferrer" class="plate reveal" style="text-decoration:none;padding:1.25rem;background:var(--skin-2);">
           <span style="display:block;font-weight:700;font-size:1.125rem;">{pl.name}</span>
-          <span style="display:block;margin-top:0.25rem;font-size:0.875rem;color:var(--muted-on-skin);">{pl.line}</span>
+          <span style="display:block;margin-top:0.25rem;font-size:0.875rem;color:var(--muted-on-skin);">{pl.desc}</span>
           <span class="watch-link" style="margin-top:0.75rem;"><span class="play">▶</span> Play on YouTube</span>
         </a>
       ))}

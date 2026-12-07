@@ -225,6 +225,107 @@ and awaits ATA's explicit go. Production is untouched.
       128 of 130 page-views fully clean; the two exceptions are the
       money guide at both viewports, the recorded inline-link item.
 
+---
+
+# Awwwards elevation pass (2026-12-07, after ATA's design critique)
+
+ATA's critique of the multipage preview: the header is overwhelming,
+there are no animations to make it feel alive, and the layout does
+not reflect an award-winning mentality. Full written review:
+~/workspace/gta6-clipping/work/site-revamp-2026-12-07/REVIEW-AWWWARDS.md.
+This pass answers it on the preview branch only; production is
+untouched and Phase 5 still awaits ATA's go.
+
+## Header: from dashboard chrome to running head
+
+- Bar slimmed 64px to 52px. The wordmark stands alone (the mono
+  subtitle is gone), the eight chapter numbers leave the top nav
+  (numbers now live only where they are content: the contents index
+  and the chapter heads), and the filled juice WASTED button becomes
+  a quiet text door with an arrow that drifts on hover.
+- The active chapter carries a single juice underline. The bar
+  starts translucent and deepens with a shadow only once the reader
+  scrolls (a passive scroll listener in the existing inline script).
+- The mobile bottom chapter rail stays (the pocket manual's thumb
+  index) and gains a juice top indicator on the active chapter.
+
+## Motion: a system, not a fade
+
+- One easing curve (--ease, an ease-out cubic) across the site.
+  Reveals keep the fade-rise but gain per-sibling stagger delays;
+  registers are now stagger groups whose rows cascade in (60ms
+  steps, capped), instead of whole blocks fading as one slab.
+- Count-ups, promised in CONCEPT.md and never built, now exist:
+  hub figures ($5,000, 11 guides, 6 regions, 5 tests, 8 people,
+  212 GB, 556 Shorts) and the homepage index figure count when
+  they enter, in tabular numerals. The final figure is the
+  rendered text, so no-JS and reduced-motion readers always see
+  the true number; the animation only replays it.
+- Homepage staging: the key art settles from a slight scale, the
+  hero lines rise in sequence, the H1 grows to 7rem on desktop.
+- Living surfaces: a verified-facts ticker (real facts only, the
+  channel and concept's own figures; pause on hover; still under
+  reduced motion) replaces the four dead fact spans in the hero,
+  and the homepage log gains a pulsing live dot.
+- The Leonida map plate on /map/ breaks out of the text column
+  (1216px against the 1152px column at 1280px wide, wider on
+  larger screens) and settles its zoom as it enters.
+- Verdict stamps on /mechanics/ stamp in with a tilt as their
+  register arrives.
+- Micro-interactions everywhere: index rows slide their name and
+  arrow, register rows wash on hover, plates lift with an image
+  zoom, doors slide their arrows, buttons lift and press. All
+  interruptible transitions, no layout shift.
+- Cross-document view transitions (pure CSS @view-transition,
+  zero JS) soften chapter changes where the browser supports them.
+- Item pages stay zero framework JS; the only script remains the
+  one inline observer in Base.astro, extended (header state,
+  stagger delays, count-ups). A noscript style now guarantees
+  content is visible with JS off.
+
+## Defect fixed on the way through
+
+- /wasted/ playlist cards rendered with no href and the series
+  rows with empty descriptions (the page read pl.href, pl.line
+  and s.line; src/data/site.ts carries id, desc and what). The
+  cards now link their playlists via playlist(pl.id) and the
+  series lines render. The Phase 4 crawl could not see this: an
+  anchor without href is not a link to a crawler. Recorded in
+  the review so the gate gap is on record.
+- Register-row name links are now 44px-tall flex targets, closing
+  a gap the earlier target audit's method did not catch.
+
+## Verification (this pass)
+
+- npm run build passes: 66 pages.
+- Mechanical audit (headless Chromium, dist served locally), all
+  66 pages at 390x844 and 360x800: horizontal overflow 0 on every
+  page, console errors 0 on every page, no interactive target
+  under 44px except inline links inside prose sentences (the
+  recorded WCAG inline exception, as before).
+- Desktop 1280x900 spot checks: header measures 53px including
+  its border, hero H1 112px, ticker animating, the homepage index
+  figure counts to "556 Shorts", the map plate measures 1216px
+  wide against the 1152px column, /wasted/ playlist cards 6 of 6
+  carry hrefs, zero page errors.
+- Page weights: every page ships 0 KB external or framework JS
+  (one inline script only). The shared stylesheet is one file,
+  26,718 bytes raw, 7,760 bytes gzip. HTML per page type: home
+  20,567 bytes (4,932 gzip), hub 20,208 (5,106), item 14,876 to
+  15,236 (about 4,600 gzip), guide 16,327 (5,501), log 15,472
+  (4,728).
+
+## Branch hygiene finished
+
+- The dead-scaffolding deletion batch that died in the previous
+  run's runtime restart is completed: the last 14 files
+  (src/components/ui/toggle-group.tsx, toggle.tsx, tooltip.tsx,
+  src/hooks/use-mobile.ts, src/index.css, src/lib/utils.ts,
+  src/main.tsx, src/vite-env.d.ts, tailwind.config.js, the three
+  tsconfig files, vercel.json, vite.config.ts) are deleted from
+  revamp-preview, verified against a fresh remote listing. The
+  branch now holds only the Astro build and its assets.
+
 ## Recorded deviations
 
 - Region pages carry no "episodes in this region" list: no verified

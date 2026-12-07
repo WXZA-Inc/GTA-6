@@ -32,10 +32,10 @@ const jsonLd = [{
       <a href="/">Home</a><span aria-hidden="true">/</span>
       <span aria-current="page">Master the Mechanics</span>
     </nav>
-    <ChapterHead n="05" title="Master the Mechanics" figure="5 tests" line="Claims about how this game works, tested on screen and stamped. Myth Check takes two slots a week: mechanics and world claims only, never story or endings. Open a test for the evidence." />
+    <ChapterHead n="05" title="Master the Mechanics" figure="5 tests" count={{ to: 5, suffix: ' tests' }} line="Claims about how this game works, tested on screen and stamped. Myth Check takes two slots a week: mechanics and world claims only, never story or endings. Open a test for the evidence." />
 
     <h2 class="reveal" style="font-size:1.5rem;font-weight:900;">The Myth Check register</h2>
-    <div class="reveal" style="margin-top:1rem;">
+    <div class="stagger" style="margin-top:1rem;">
       {myths.map((m) => (
         <div class="register-row">
           <div>
@@ -48,7 +48,7 @@ const jsonLd = [{
     </div>
 
     <h2 class="reveal" style="margin-top:4rem;font-size:1.5rem;font-weight:900;">How it works</h2>
-    <div class="reveal" style="margin-top:1rem;">
+    <div class="stagger" style="margin-top:1rem;">
       {topics.map((t) => (
         <div class="register-row">
           <div>
@@ -72,7 +72,7 @@ const jsonLd = [{
       and the upscale. Figures from Rockstar's tech team, corroborated by Digital Foundry.
       The full answer page: <a href="/mechanics/console-rendering/" class="text-link">GTA 6 console rendering</a>.
     </p>
-    <div class="reveal" style="margin-top:1rem;">
+    <div class="stagger" style="margin-top:1rem;">
       {RENDER.map((r) => (
         <div class="register-row">
           <p style="font-size:1.125rem;font-weight:700;">{r.console}</p>

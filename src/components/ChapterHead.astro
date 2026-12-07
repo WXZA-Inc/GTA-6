@@ -3,10 +3,11 @@ interface Props {
   n: string;
   title: string;
   figure?: string;
+  count?: { to: number; decimals?: number; prefix?: string; suffix?: string };
   line: string;
   as?: 'h1' | 'h2';
 }
-const { n, title, figure, line, as = 'h1' } = Astro.props;
+const { n, title, figure, count, line, as = 'h1' } = Astro.props;
 const Title = as;
 ---
 <div class="chapter-head reveal">
@@ -16,5 +17,9 @@ const Title = as;
   </div>
   <Title class="ch-title">{title}</Title>
   <p class="ch-line">{line}</p>
-  {figure && <p class="tnum ch-fig">{figure}</p>}
+  {figure && (count ? (
+    <p class="tnum ch-fig count-up" data-count-to={count.to} data-decimals={count.decimals ?? 0} data-prefix={count.prefix ?? ''} data-suffix={count.suffix ?? ''}>{figure}</p>
+  ) : (
+    <p class="tnum ch-fig">{figure}</p>
+  ))}
 </div>

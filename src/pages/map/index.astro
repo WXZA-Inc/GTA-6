@@ -31,9 +31,9 @@ const jsonLd = [{
       <a href="/">Home</a><span aria-hidden="true">/</span>
       <span aria-current="page">Know the Map</span>
     </nav>
-    <ChapterHead n="04" title="Know the Map" figure="6 regions" line="Six regions, each with its own economy and its own kind of trouble. The still counts are Rockstar's own Places artwork: Vice City carries 27 of the 61 official stills, which tells you where the game's weight sits." />
+    <ChapterHead n="04" title="Know the Map" figure="6 regions" count={{ to: 6, suffix: ' regions' }} line="Six regions, each with its own economy and its own kind of trouble. The still counts are Rockstar's own Places artwork: Vice City carries 27 of the 61 official stills, which tells you where the game's weight sits." />
 
-    <figure class="plate reveal">
+    <figure class="plate plate-breakout plate-zoom reveal">
       <img src="/manual/leonida-map.jpg" alt="The official printable map of Leonida" loading="lazy" decoding="async" style="width:100%;object-fit:cover;" />
       <figcaption>
         <span style="font-weight:700;">The State of Leonida</span>
@@ -62,7 +62,7 @@ const jsonLd = [{
       Hidden vehicles, demonstrated in footage and queued on the channel as SECRET SPOT episodes.
       Open a spot for the method.
     </p>
-    <div class="reveal" style="margin-top:1rem;">
+    <div class="stagger" style="margin-top:1rem;">
       {spots.map((s) => (
         <div class="register-row">
           <div>

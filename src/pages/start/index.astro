@@ -32,8 +32,8 @@ const jsonLd = [{
       <a href="/">Home</a><span aria-hidden="true">/</span>
       <span aria-current="page">Start Right</span>
     </nav>
-    <ChapterHead n="01" title="Start Right" figure="212 GB" line="The launch facts a new player actually needs, in the order you meet them: buy it, install it, switch characters, and set the five options that make the game easier." />
-    <div class="reveal">
+    <ChapterHead n="01" title="Start Right" figure="212 GB" count={{ to: 212, suffix: ' GB' }} line="The launch facts a new player actually needs, in the order you meet them: buy it, install it, switch characters, and set the five options that make the game easier." />
+    <div class="stagger">
       {ROWS.map((r) => (
         <div class="register-row">
           <p style="max-width:48rem;font-size:1rem;line-height:1.65;">{r.v}</p>

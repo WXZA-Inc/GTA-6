@@ -14,6 +14,19 @@ const FIGURES: Record<string, string> = {
   residents: '8 people',
   wasted: `${counts.postedTotal} Shorts`,
 };
+const FACTS = [
+  'Launched Thu Nov 19, 2026',
+  '$3.79B sold on day one',
+  'Metacritic 99',
+  'No online mode. Story mode is the game.',
+  'Up to 212 GB install',
+  '55 offline trophies',
+  'Story runs 50 to 90 hours',
+  'Title Update 930.087.001, Nov 30',
+  'The Game Awards, Dec 10, 7:30 PM ET',
+  'Justice, the original score, Dec 11',
+  `${counts.postedTotal} Shorts on WASTED`,
+];
 const strip = nowEntries.slice(0, 3);
 ---
 <Base
@@ -31,11 +44,19 @@ const strip = nowEntries.slice(0, 3);
         get the cars, know the map, master the mechanics. Every figure on this site is verified:
         official material, or demonstrated on screen by the WASTED channel.
       </p>
-      <div class="rec" style="margin-top:2rem;display:flex;flex-wrap:wrap;gap:0.5rem 1.5rem;font-size:11px;color:var(--muted-on-skin);">
-        <span>Launched Thu Nov 19, 2026</span>
-        <span class="tnum">$3.79B sold on day one</span>
-        <span class="tnum">Metacritic 99</span>
-        <span>No online mode. Story mode is the game.</span>
+      <div class="ticker" style="margin-top:2.25rem;" role="marquee" aria-label="Verified facts about GTA VI">
+        <div class="ticker-track">
+          {[0, 1].map((copy) => (
+            <div class="ticker-group" aria-hidden={copy === 1 ? 'true' : undefined}>
+              {FACTS.map((f) => (
+                <span style="display:flex;align-items:center;gap:2.75rem;">
+                  <span class="rec tnum ticker-item">{f}</span>
+                  <span class="ticker-dot" aria-hidden="true"></span>
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
       </div>
 
       <nav style="margin-top:3rem;" aria-label="Contents">
@@ -45,7 +66,11 @@ const strip = nowEntries.slice(0, 3);
             <span class="chapter-num" style="font-size:1.25rem;">{c.n}</span>
             <span>
               <span class="index-name">{c.name}</span>
-              <span class="index-line">{c.line} · <span class="tnum" style="color:var(--juice-soft);">{FIGURES[c.id]}</span></span>
+              <span class="index-line">{c.line} · {c.id === 'wasted' ? (
+                <span class="tnum count-up" style="color:var(--juice-soft);" data-count-to={counts.postedTotal} data-suffix=" Shorts">{FIGURES[c.id]}</span>
+              ) : (
+                <span class="tnum" style="color:var(--juice-soft);">{FIGURES[c.id]}</span>
+              )}</span>
             </span>
             <span class="index-arr" aria-hidden="true">→</span>
           </a>
@@ -57,10 +82,10 @@ const strip = nowEntries.slice(0, 3);
   <section class="sec-band">
     <div class="wrap sec" style="padding-block:3.5rem;">
       <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:1rem;">
-        <h2 style="font-size:1.5rem;font-weight:900;">Latest in the log</h2>
+        <h2 style="font-size:1.5rem;font-weight:900;"><span class="live-dot" aria-hidden="true"></span>Latest in the log</h2>
         <a href="/now/" class="door-link">The full log <span class="arr">→</span></a>
       </div>
-      <div style="margin-top:1rem;">
+      <div class="stagger" style="margin-top:1rem;">
         {strip.map((e) => (
           <div class="log-row">
             <div>

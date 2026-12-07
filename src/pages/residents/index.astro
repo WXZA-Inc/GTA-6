@@ -30,7 +30,7 @@ const jsonLd = [{
       <a href="/">Home</a><span aria-hidden="true">/</span>
       <span aria-current="page">Know the Residents</span>
     </nav>
-    <ChapterHead n="06" title="Know the Residents" figure="8 people" line="Eight official residents, each with Rockstar's portrait and one verified line. Knowing who runs what is how you read every mission before it starts. Open a resident for their page and their Meet episode." />
+    <ChapterHead n="06" title="Know the Residents" figure="8 people" count={{ to: 8, suffix: ' people' }} line="Eight official residents, each with Rockstar's portrait and one verified line. Knowing who runs what is how you read every mission before it starts. Open a resident for their page and their Meet episode." />
     <div class="grid-cards cols-4">
       {residents.map((r) => (
         <a href={`/residents/${r.id}/`} class="plate reveal" style="text-decoration:none;">

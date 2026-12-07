@@ -74,14 +74,16 @@ if (p.faq) {
       </aside>
 
       <div>
-        {(p.episode || p.statusLine) && (
-          <p class="rec" style="font-size:11px;color:var(--juice-soft);">
-            {[p.episode, p.statusLine].filter(Boolean).join(' · ')}
-          </p>
-        )}
-        <h1 style="margin-top:0.75rem;font-size:clamp(2rem,5.5vw,3.25rem);font-weight:900;letter-spacing:-0.02em;line-height:1.05;text-wrap:balance;">
-          {p.title}
-        </h1>
+        <div class="reveal">
+          {(p.episode || p.statusLine) && (
+            <p class="rec" style="font-size:11px;color:var(--juice-soft);">
+              {[p.episode, p.statusLine].filter(Boolean).join(' · ')}
+            </p>
+          )}
+          <h1 style="margin-top:0.75rem;font-size:clamp(2rem,5.5vw,3.25rem);font-weight:900;letter-spacing:-0.02em;line-height:1.05;text-wrap:balance;">
+            {p.title}
+          </h1>
+        </div>
 
         <div class="flesh-panel answer-block reveal" style="margin-top:2rem;">
           <p class="rec ab-label">{p.answerLabel}</p>
