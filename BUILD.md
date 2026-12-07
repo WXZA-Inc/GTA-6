@@ -116,3 +116,124 @@ Content
       site had their em dashes converted to commas and colons.
       Pre-existing llms.txt descriptions of the other five guides were
       left as written, to stay consistent with those guide pages.
+
+---
+
+# Multipage build: Architecture A on Astro (2026-12-07)
+
+Executed per PLAN-MULTIPAGE.md (approved by ATA 2026-12-07: "Approve the
+plan, execute Architecture A on Astro"). Phases 1 to 4 below; Phase 5
+(production merge into claude/award-winning-strategy-6fo9g3) is NOT done
+and awaits ATA's explicit go. Production is untouched.
+
+## Foundation
+
+- Astro 5.16.6 SSG, @astrojs/sitemap 3.6.0, Cloudflare Pages target.
+  File-based routing, one static HTML file per page, zero JS by default
+  (one inline IntersectionObserver reveal script). The one-page build's
+  CSS token layer (Fruit Chord) ported as-is into src/styles/global.css;
+  Tailwind directives removed.
+- Registers are Astro content collections synced from
+  ~/workspace/gta6-clipping/metadata.csv by scripts/sync-registers.mjs
+  (rerunnable). scripts/port-guides.mjs lifted the six guides plus
+  about/by/legal article bodies out of the committed static HTML into
+  src/data/guides/*.json, corrections included; the generator was never
+  run.
+- Register counts from the sync, matching metadata.csv exactly:
+  vehicles 11, money methods 7, myths 5, secret spots 3, mechanics
+  topics 4, residents 8, regions 6. Posted total 556 (trailers 115,
+  gameplay 141, money 57, cars 142, funny 101).
+
+## Phase 1 gates
+
+- [x] Build passes: astro build, 66 pages.
+- [x] Part 13 mechanical audit (headless Chromium, dist served locally)
+      at 390x844 and 360x800 on the homepage and one page of each
+      template type (hub /cars/, item /cars/bravado-banshee/, log /now/,
+      guide /guides/how-to-make-money-gta-6-online/): horizontal
+      overflow 0, console errors 0. Two target-size fixes made and
+      re-verified: the mobile chapter rail links now measure 48px wide
+      minimum (rail scrolls horizontally on narrow screens), breadcrumb
+      links now carry a 44px minimum box.
+- [x] One recorded exception, also on the money guide: a single inline
+      link inside ported article prose measures 296x38. Inline links
+      within sentences are the WCAG 2.5.8 inline exception; every
+      interface control on the page measures 44px or more.
+
+## Phase 2 gates
+
+- [x] All eight hubs live in the build with registers rendered from the
+      collections: /now/, /start/, /money/, /cars/, /map/, /mechanics/,
+      /residents/, /wasted/. The NOW log opened with six dated entries
+      and the TTWO snapshot panel refreshed to the Dec 4, 2026 close
+      ($232.38, cap $43.50B, mean target $290.25, range $196 to $350).
+- [x] The 11 ported pages render at their existing URLs (six guides,
+      /guides/ shelf, /about/, /by-wxza-inc/, three legal pages). Stale
+      one-page anchor links inside the bodies were rewritten to the
+      chapter URLs; no shell markup leaked into the bodies.
+- [x] Register counts match metadata.csv exactly (see Foundation).
+- [x] Part 13 audit on two hubs (/cars/, /money/ covered in the full
+      pass below) and the ported money guide: clean except the recorded
+      inline-link exception.
+
+## Phase 3 gates
+
+- [x] Item pages generated for every register entry: 11 vehicles,
+      7 methods, 5 myths, 3 secret spots, 4 mechanics topics,
+      8 residents, 6 regions. Each ends with the next item in its
+      register, named (the chain rule), and carries a playlist door.
+      Posted episodes embed via youtube-nocookie; ready episodes show
+      an "On WASTED first" plate instead of a dead embed.
+- [x] /wasted/ rebuilt: the eight stems, the latest-12 episodes
+      register from metadata.csv, the six playlists, the 556 total.
+- [x] Journey spot-walks done on the local build (re-walked on the
+      preview after push): the safe-code-1819 answer sits in the first
+      screen of /money/house-safe-code-1819/ (flesh answer block leads
+      the page); the day-one path / to /start/ to the release-date
+      guide is two moves; "bravado banshee gta 6" lands on
+      /cars/bravado-banshee/ whose title and first screen name the car.
+- [x] Facts spot-checked on five item pages against posted episodes
+      and AUDIT.md: house safe 1819 ($5,000, gold rifle, email code),
+      Lombank vault (method only in the register), train myth (Busted),
+      fire physics topic (matches the posted Short boCGpMSlvm0),
+      console rendering (1440p/PSSR2/720p, 30 fps, per AUDIT).
+
+## Phase 4 gates
+
+- [x] Sitemap regenerated: sitemap-0.xml carries 65 URLs (every page
+      except the 404); /sitemap.xml kept as a live URL serving a
+      sitemap index that points at it; robots.txt unchanged.
+- [x] llms.txt rewritten to the new sitemap (chapters, all registers,
+      guides, company). Em dashes removed throughout.
+- [x] JSON-LD verified per template: Organization/WebSite on every
+      page; BreadcrumbList on hubs, items, log and guides; Article on
+      items and guides; ItemList on /money/, /cars/, /map/,
+      /residents/; FAQPage on myth pages.
+- [x] feed.xml confirmed present and unchanged (kept URL).
+- [x] Composed 404 (src/pages/404.astro) replaces the old static file;
+      it carries the full contents index.
+- [x] scripts/gen-content.mjs deleted, with its committed outputs (the
+      11 static HTML pages and public/content/style.css). Dead React
+      and Vite scaffolding deleted with it (src/App.tsx, the ui
+      component set, vite/tailwind/postcss/tsconfig files, root
+      index.html, vercel.json, eslint config) and the eight unused
+      stock photos. Nobody runs the generator; the port scripts are
+      the record of how content moved.
+- [x] Preview crawl of the built site: 66 pages, 0 broken internal
+      links, 0 orphan pages (every page within two moves of /).
+- [x] Full Part 13 pass: all 65 content pages at 390x844 and 360x800,
+      128 of 130 page-views fully clean; the two exceptions are the
+      money guide at both viewports, the recorded inline-link item.
+
+## Recorded deviations
+
+- Region pages carry no "episodes in this region" list: no verified
+  per-region episode mapping exists, so the plan's suggestion was
+  omitted rather than invented. Region pages link the map guide and
+  the Cars & Map Tours playlist instead.
+- Two Steal Every Car pages (Bravado Banshee rare car, Flying School
+  Seaplane) have no surviving written description from launch week.
+  Their pages say so plainly and present the episode itself as the
+  method, instead of a reconstructed breakdown.
+- Chapter 05 lists no DualSense specifics: none are verified in the
+  fact base (carried over from the one-page build's record).

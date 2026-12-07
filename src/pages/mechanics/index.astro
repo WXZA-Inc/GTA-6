@@ -1,0 +1,89 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ChapterHead from '../../components/ChapterHead.astro';
+import { playlist } from '../../data/site';
+
+const myths = (await getCollection('myths')).sort((a, b) => a.data.order - b.data.order);
+const topics = (await getCollection('topics')).sort((a, b) => a.data.order - b.data.order);
+const stampFor = (v: string) => v === 'Busted' ? 'stamp-busted' : v === 'Confirmed' ? 'stamp-confirmed' : 'stamp-mixed';
+const RENDER = [
+  { console: 'PlayStation 5', detail: '1440p, upscaled to 4K' },
+  { console: 'PlayStation 5 Pro', detail: '1440p with PSSR2 upscaling' },
+  { console: 'Xbox Series X', detail: '1440p, upscaled to 4K' },
+  { console: 'Xbox Series S', detail: '720p, upscaled to 1080p' },
+];
+const jsonLd = [{
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://gta6.wxza.net/' },
+    { '@type': 'ListItem', position: 2, name: 'Master the Mechanics', item: 'https://gta6.wxza.net/mechanics/' },
+  ],
+}];
+---
+<Base
+  title="Master the Mechanics: GTA 6 Myth Tests, Physics and Settings | Vice Capital"
+  description="GTA 6 mechanics, tested: the Myth Check register (train derailment Busted, car flattening Confirmed, and three more tests), fire physics against RDR2, car physics against Forza, per-console rendering, and the settings that make the game easier."
+  chapter="mechanics"
+  jsonLd={jsonLd}
+>
+  <div class="wrap sec">
+    <nav class="crumbs rec" aria-label="Breadcrumb">
+      <a href="/">Home</a><span aria-hidden="true">/</span>
+      <span aria-current="page">Master the Mechanics</span>
+    </nav>
+    <ChapterHead n="05" title="Master the Mechanics" figure="5 tests" line="Claims about how this game works, tested on screen and stamped. Myth Check takes two slots a week: mechanics and world claims only, never story or endings. Open a test for the evidence." />
+
+    <h2 class="reveal" style="font-size:1.5rem;font-weight:900;">The Myth Check register</h2>
+    <div class="reveal" style="margin-top:1rem;">
+      {myths.map((m) => (
+        <div class="register-row">
+          <div>
+            <h3 class="rr-name"><a href={`/mechanics/myth-check/${m.id}/`}>{m.data.claim}</a></h3>
+            <p class="rr-detail">{m.data.episode?.split(',').slice(0, 2).join(',') ?? ''} · {m.data.status === 'posted' ? 'Posted on WASTED' : 'Built, queued on WASTED'}</p>
+          </div>
+          <span class={`stamp ${stampFor(m.data.verdict)}`} style="font-size:13px;">{m.data.verdict}</span>
+        </div>
+      ))}
+    </div>
+
+    <h2 class="reveal" style="margin-top:4rem;font-size:1.5rem;font-weight:900;">How it works</h2>
+    <div class="reveal" style="margin-top:1rem;">
+      {topics.map((t) => (
+        <div class="register-row">
+          <div>
+            <h3 class="rr-name"><a href={`/mechanics/${t.id}/`}>{t.data.name}</a></h3>
+            <p class="rr-detail">{t.data.title}</p>
+          </div>
+          {t.data.youtubeUrl ? (
+            <a href={t.data.youtubeUrl} target="_blank" rel="noreferrer" class="watch-link">
+              <span class="play">▶</span> Watch the test
+            </a>
+          ) : (
+            <span class="rec" style="font-size:12px;color:var(--juice-soft);">Site answer</span>
+          )}
+        </div>
+      ))}
+    </div>
+
+    <h2 class="reveal" style="margin-top:4rem;font-size:1.5rem;font-weight:900;">What each console actually renders</h2>
+    <p class="lead reveal" style="margin-top:0.75rem;font-size:0.875rem;">
+      Every console targets 30 frames per second. The differences are in the render resolution
+      and the upscale. Figures from Rockstar's tech team, corroborated by Digital Foundry.
+      The full answer page: <a href="/mechanics/console-rendering/" class="text-link">GTA 6 console rendering</a>.
+    </p>
+    <div class="reveal" style="margin-top:1rem;">
+      {RENDER.map((r) => (
+        <div class="register-row">
+          <p style="font-size:1.125rem;font-weight:700;">{r.console}</p>
+          <span class="tnum" style="font-size:1.125rem;font-weight:900;color:var(--juice);">{r.detail}</span>
+        </div>
+      ))}
+    </div>
+
+    <div class="reveal" style="margin-top:2.5rem;display:flex;flex-wrap:wrap;gap:0.5rem 2rem;">
+      <a href={playlist('PLe_-VEiNm1Vk')} target="_blank" rel="noreferrer" class="door-link">The Gameplay Moments playlist <span class="arr">→</span></a>
+      <a href="/mechanics/best-settings/" class="door-link">The five settings that make GTA 6 easier <span class="arr">→</span></a>
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,82 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ChapterHead from '../../components/ChapterHead.astro';
+import { playlist } from '../../data/site';
+
+const regions = (await getCollection('regions')).sort((a, b) => a.data.order - b.data.order);
+const spots = (await getCollection('spots')).sort((a, b) => a.data.order - b.data.order);
+const jsonLd = [{
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://gta6.wxza.net/' },
+    { '@type': 'ListItem', position: 2, name: 'Know the Map', item: 'https://gta6.wxza.net/map/' },
+  ],
+}, {
+  '@context': 'https://schema.org', '@type': 'ItemList',
+  itemListElement: regions.map((r, i) => ({
+    '@type': 'ListItem', position: i + 1, name: r.data.name,
+    url: `https://gta6.wxza.net/map/${r.id}/`,
+  })),
+}];
+---
+<Base
+  title="Know the Map: Leonida's Six Regions and the Secret Spot Register | Vice Capital"
+  description="The GTA 6 map chapter: Vice City, Leonida Keys, Grassrivers, Port Gellhorn, Ambrosia and Mount Kalaga National Park, with official still counts, plus the Secret Spot register of hidden vehicles."
+  chapter="map"
+  jsonLd={jsonLd}
+>
+  <div class="wrap sec">
+    <nav class="crumbs rec" aria-label="Breadcrumb">
+      <a href="/">Home</a><span aria-hidden="true">/</span>
+      <span aria-current="page">Know the Map</span>
+    </nav>
+    <ChapterHead n="04" title="Know the Map" figure="6 regions" line="Six regions, each with its own economy and its own kind of trouble. The still counts are Rockstar's own Places artwork: Vice City carries 27 of the 61 official stills, which tells you where the game's weight sits." />
+
+    <figure class="plate reveal">
+      <img src="/manual/leonida-map.jpg" alt="The official printable map of Leonida" loading="lazy" decoding="async" style="width:100%;object-fit:cover;" />
+      <figcaption>
+        <span style="font-weight:700;">The State of Leonida</span>
+        <span class="rec" style="font-size:10px;color:var(--faint-on-skin);">Official printable map · Rockstar Games</span>
+      </figcaption>
+    </figure>
+
+    <div class="grid-cards cols-3" style="margin-top:2rem;">
+      {regions.map((r) => (
+        <a href={`/map/${r.id}/`} class="plate reveal" style="text-decoration:none;">
+          <img src={r.data.img} alt={`${r.data.name}, official Rockstar still`} loading="lazy" decoding="async" style="aspect-ratio:4/3;width:100%;object-fit:cover;" />
+          <span class="plate-cap">
+            <span>
+              <span style="display:block;font-weight:700;font-size:1.125rem;">{r.data.name}</span>
+              <span style="display:block;margin-top:0.125rem;font-size:0.875rem;color:var(--muted-on-skin);">{r.data.line}</span>
+            </span>
+            <span class="tnum" style="font-weight:900;color:var(--juice);">{r.data.stills}</span>
+          </span>
+        </a>
+      ))}
+    </div>
+    <p class="rec reveal" style="margin-top:0.75rem;font-size:11px;color:var(--faint-on-skin);">61 official Places stills in total · Count is stills per region</p>
+
+    <h2 class="reveal" style="margin-top:4rem;font-size:1.5rem;font-weight:900;">The Secret Spot register</h2>
+    <p class="lead reveal" style="margin-top:0.75rem;font-size:0.875rem;">
+      Hidden vehicles, demonstrated in footage and queued on the channel as SECRET SPOT episodes.
+      Open a spot for the method.
+    </p>
+    <div class="reveal" style="margin-top:1rem;">
+      {spots.map((s) => (
+        <div class="register-row">
+          <div>
+            <h3 class="rr-name"><a href={`/map/secret-spots/${s.id}/`}>{s.data.name}</a></h3>
+            <p class="rr-detail">{s.data.title}</p>
+          </div>
+          <span class="rec" style="font-size:12px;color:var(--juice-soft);">{s.data.episode?.split(',')[0] ?? 'Secret Spot'}</span>
+        </div>
+      ))}
+    </div>
+
+    <div class="reveal" style="margin-top:2.5rem;display:flex;flex-wrap:wrap;gap:0.5rem 2rem;">
+      <a href="/guides/gta-6-map-regions-leonida/" class="door-link">The map and regions guide <span class="arr">→</span></a>
+      <a href={playlist('PLSxXWmRttrRQ')} target="_blank" rel="noreferrer" class="door-link">The Cars &amp; Map Tours playlist <span class="arr">→</span></a>
+    </div>
+  </div>
+</Base>

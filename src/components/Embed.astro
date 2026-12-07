@@ -1,0 +1,40 @@
+---
+import { CHANNEL } from '../data/site';
+interface Props {
+  shortId: string;
+  youtubeUrl: string;
+  status: string;
+  title: string;
+}
+const { shortId, youtubeUrl, status, title } = Astro.props;
+---
+{shortId ? (
+  <div class="embed-col">
+    <p class="rec" style="font-size:11px;color:var(--faint-on-skin);margin-bottom:0.75rem;">The episode · WASTED</p>
+    <div class="embed-frame">
+      <iframe
+        src={`https://www.youtube-nocookie.com/embed/${shortId}`}
+        title={title}
+        loading="lazy"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen
+      ></iframe>
+    </div>
+    <a href={youtubeUrl} target="_blank" rel="noreferrer" class="watch-link" style="margin-top:0.5rem;">
+      <span class="play">▶</span> Watch on YouTube
+    </a>
+  </div>
+) : status === 'ready' ? (
+  <div class="embed-col">
+    <div class="plate" style="padding:1.25rem;background:var(--skin-2);max-width:340px;">
+      <p class="rec" style="font-size:11px;color:var(--juice-soft);">On WASTED first</p>
+      <p style="margin-top:0.5rem;font-size:0.875rem;line-height:1.6;color:var(--muted-on-skin);">
+        This episode is built and queued. New episodes land on the channel first; the full
+        written method is already here.
+      </p>
+      <a href={CHANNEL} target="_blank" rel="noreferrer" class="watch-link" style="margin-top:0.5rem;">
+        <span class="play">▶</span> WASTED on YouTube
+      </a>
+    </div>
+  </div>
+) : null}

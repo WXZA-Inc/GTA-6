@@ -1,0 +1,12 @@
+{
+  "key": "legal-privacy",
+  "src": "public/legal/privacy/index.html",
+  "path": "/legal/privacy/",
+  "kind": "legal",
+  "chapter": "",
+  "title": "Privacy Policy | Vice Capital",
+  "description": "How Vice Capital handles your data: what we collect (email only if you provide it), privacy-friendly analytics, local storage, and your choices.",
+  "datePublished": "",
+  "dateModified": "2026-07-17",
+  "bodyHtml": "<header class=\"art-head\">\n<p class=\"kicker\">Legal</p>\n<h1>Privacy policy</h1>\n<p class=\"meta\">Last updated <time datetime=\"2026-07-17\">July 17, 2026</time></p>\n</header>\n\n<p class=\"lede\">This policy explains what data Vice Capital collects and how it is used. In short: we collect the minimum, we don't sell your data, and analytics (if enabled) are privacy-friendly.</p>\n<h2>Information we collect</h2>\n<ul>\n  <li><strong>Email &amp; alert preferences</strong> — only if you choose to submit them via the signup form, so we can send launch alerts you asked for.</li>\n  <li><strong>Usage analytics</strong> — if analytics are enabled, we use a privacy-friendly, cookieless tool that collects aggregate, non-identifying metrics (pages viewed, referrer, device type). No personal profiles.</li>\n  <li><strong>Local storage</strong> — your signup and preferences may be stored in your own browser to improve your experience. This never leaves your device unless a delivery endpoint is configured.</li>\n</ul>\n<h2>How we use it</h2>\n<p>To deliver the alerts you request, understand aggregate traffic, and improve the site. We do not sell or rent your personal information.</p>\n<h2>Third parties</h2>\n<p>If you subscribe, your email may be processed by an email service provider (e.g., a form or newsletter tool) solely to deliver messages you opted into. Hosting and analytics providers process technical data on our behalf.</p>\n<h2>Your choices</h2>\n<p>You can unsubscribe from emails at any time, and clear local storage via your browser settings. To request access or deletion of any data you've provided, email us.</p>\n<h2>Children</h2>\n<p>This site is not directed to children under 13, and we do not knowingly collect their data.</p>\n<h2>Changes &amp; contact</h2>\n<p>We may update this policy; material changes will be reflected by the \"last updated\" date. Contact: <a href=\"mailto:hello@gta6.wxza.net\">hello@gta6.wxza.net</a>.</p>"
+}

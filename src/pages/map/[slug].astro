@@ -1,0 +1,111 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { playlist } from '../../data/site';
+
+export async function getStaticPaths() {
+  const regions = (await getCollection('regions')).sort((a, b) => a.data.order - b.data.order);
+  return regions.map((r, i) => ({
+    params: { slug: r.id },
+    props: { entry: r, prev: regions[i - 1] ?? null, next: regions[i + 1] ?? null, all: regions },
+  }));
+}
+const { entry, prev, next, all } = Astro.props;
+const d = entry.data;
+const site = Astro.site!;
+const pageUrl = new URL(Astro.url.pathname, site).href;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', site).href },
+      { '@type': 'ListItem', position: 2, name: 'Know the Map', item: new URL('/map/', site).href },
+      { '@type': 'ListItem', position: 3, name: d.name, item: pageUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'Article',
+    headline: `${d.name}: GTA 6 Region`, description: d.line, mainEntityOfPage: pageUrl,
+    author: { '@type': 'Organization', name: 'Vice Capital' },
+  },
+];
+---
+<Base
+  title={`${d.name}: GTA 6 Region Guide | Vice Capital`}
+  description={`${d.name} in GTA 6: ${d.line} One of Leonida's six regions, shown in ${d.stills} official Rockstar stills.`}
+  chapter="map"
+  ogType="article"
+  jsonLd={jsonLd}
+>
+  <div class="wrap sec" style="padding-top:2.5rem;">
+    <nav class="crumbs rec" aria-label="Breadcrumb">
+      <a href="/">Home</a><span aria-hidden="true">/</span>
+      <a href="/map/">Know the Map</a><span aria-hidden="true">/</span>
+      <span aria-current="page">{d.name}</span>
+    </nav>
+
+    <div class="item-layout">
+      <aside class="item-rail" aria-label="The regions">
+        <p class="rec rail-title">The six regions</p>
+        {all.map((r) => (
+          <a href={`/map/${r.id}/`} class={r.id === entry.id ? 'is-current' : ''}>
+            <span class="chapter-num rn">{String(r.data.order).padStart(2, '0')}</span>{r.data.name}
+          </a>
+        ))}
+      </aside>
+
+      <div>
+        <p class="rec" style="font-size:11px;color:var(--juice-soft);">Region {String(d.order).padStart(2, '0')} of 06 · Leonida</p>
+        <h1 style="margin-top:0.75rem;font-size:clamp(2rem,5.5vw,3.25rem);font-weight:900;letter-spacing:-0.02em;line-height:1.05;text-wrap:balance;">
+          {d.name}
+        </h1>
+
+        <figure class="plate reveal" style="margin-top:2rem;">
+          <img src={d.img} alt={`${d.name}, official Rockstar still`} loading="eager" decoding="async" style="aspect-ratio:16/9;width:100%;object-fit:cover;" />
+          <figcaption>
+            <span style="font-weight:700;">{d.name}</span>
+            <span class="rec" style="font-size:10px;color:var(--faint-on-skin);">Official still · Rockstar Games</span>
+          </figcaption>
+        </figure>
+
+        <div class="flesh-panel answer-block reveal" style="margin-top:2rem;">
+          <p class="rec ab-label">The region, in one line</p>
+          <p class="ab-fig">{d.stills} stills</p>
+          <p class="ab-text">{d.line}</p>
+        </div>
+
+        <div class="item-body reveal">
+          <p>
+            Rockstar's Places artwork gives {d.name} <strong>{d.stills} of the 61 official stills</strong>,
+            the record this site uses to weigh where the game's attention sits. The full map
+            chapter carries the printable Leonida map and the Secret Spot register.
+          </p>
+        </div>
+
+        <div style="margin-top:2rem;display:flex;flex-wrap:wrap;gap:0.5rem 2rem;">
+          <a href="/guides/gta-6-map-regions-leonida/" class="door-link">The map and regions guide <span class="arr">→</span></a>
+          <a href={playlist('PLSxXWmRttrRQ')} target="_blank" rel="noreferrer" class="door-link">Cars &amp; Map Tours playlist <span class="arr">→</span></a>
+        </div>
+
+        <div class="chain-door">
+          <div>
+            {prev && <a href={`/map/${prev.id}/`} class="door-link"><span class="arr">←</span> {prev.data.name}</a>}
+          </div>
+          <div style="text-align:right;">
+            {next ? (
+              <>
+                <p class="rec cd-label">Next region</p>
+                <a href={`/map/${next.id}/`} class="door-link" style="margin-top:0.25rem;">{next.data.name} <span class="arr">→</span></a>
+              </>
+            ) : (
+              <>
+                <p class="rec cd-label">Back to the chapter</p>
+                <a href="/map/" class="door-link" style="margin-top:0.25rem;">Know the Map <span class="arr">→</span></a>
+              </>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</Base>

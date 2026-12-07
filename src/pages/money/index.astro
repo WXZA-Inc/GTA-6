@@ -1,0 +1,59 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ChapterHead from '../../components/ChapterHead.astro';
+import { playlist } from '../../data/site';
+
+const methods = (await getCollection('methods')).sort((a, b) => a.data.order - b.data.order);
+const firstSentence = (s: string) => {
+  const m = s.match(/^.*?\./);
+  return m ? m[0] : s;
+};
+const jsonLd = [{
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://gta6.wxza.net/' },
+    { '@type': 'ListItem', position: 2, name: 'Make Money', item: 'https://gta6.wxza.net/money/' },
+  ],
+}, {
+  '@context': 'https://schema.org', '@type': 'ItemList',
+  itemListElement: methods.map((m, i) => ({
+    '@type': 'ListItem', position: i + 1, name: m.data.name,
+    url: `https://gta6.wxza.net/money/${m.id}/`,
+  })),
+}];
+---
+<Base
+  title="Make Money in GTA 6: Methods Proven on Screen, Payouts Included | Vice Capital"
+  description="Story-mode money in GTA 6: every payout in this register was demonstrated on screen in a posted WASTED episode, from the house safe (code 1819, $5,000) to the Lombank vault. No glitches, no invented figures."
+  chapter="money"
+  jsonLd={jsonLd}
+>
+  <div class="wrap sec">
+    <nav class="crumbs rec" aria-label="Breadcrumb">
+      <a href="/">Home</a><span aria-hidden="true">/</span>
+      <span aria-current="page">Make Money</span>
+    </nav>
+    <ChapterHead n="02" title="Make Money" figure="$5,000" line="Story mode only. Every payout in this register was demonstrated on screen in a posted WASTED episode: nothing estimated, nothing copied from another game's economy, and no glitch methods, ever. Open a method for the full steps." />
+    <div class="reveal">
+      {methods.map((m) => (
+        <div class="register-row">
+          <div>
+            <h2 class="rr-name"><a href={`/money/${m.id}/`}>{m.data.name}</a></h2>
+            <p class="rr-detail">{firstSentence(m.data.answer)}</p>
+          </div>
+          <div class="rr-side">
+            <span class="tnum rr-fig">{m.data.payout}</span>
+            <a href={m.data.youtubeUrl} target="_blank" rel="noreferrer" class="watch-link">
+              <span class="play">▶</span> Watch it proven
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+    <div class="reveal" style="margin-top:2.5rem;display:flex;flex-wrap:wrap;gap:0.5rem 2rem;">
+      <a href={playlist('PLDDl-Bcc4IR4')} target="_blank" rel="noreferrer" class="door-link">The Money &amp; Loot playlist <span class="arr">→</span></a>
+      <a href="/guides/how-to-make-money-gta-6-online/" class="door-link">The money guide, corrected to story mode <span class="arr">→</span></a>
+    </div>
+  </div>
+</Base>

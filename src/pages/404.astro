@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import { CHAPTERS } from '../data/site';
+Astro.response.status = 404;
+---
+<Base title="Page Not Found | Vice Capital" description="That page is not in the manual. The eight chapters are.">
+  <div class="wrap sec" style="text-align:left;">
+    <p class="rec" style="font-size:11px;color:var(--juice-soft);">404 · Not in the manual</p>
+    <h1 style="margin-top:1rem;font-size:clamp(2.25rem,6vw,3.75rem);font-weight:900;letter-spacing:-0.02em;line-height:1.02;text-wrap:balance;">
+      This road does not exist in Leonida.
+    </h1>
+    <p class="lead" style="margin-top:1rem;">
+      The page you asked for is not in the field manual. Everything the manual holds is one
+      move away, in the contents below.
+    </p>
+    <nav style="margin-top:2.5rem;" aria-label="Contents">
+      {CHAPTERS.map((c) => (
+        <a href={c.href} class="index-row">
+          <span class="chapter-num" style="font-size:1.25rem;">{c.n}</span>
+          <span>
+            <span class="index-name">{c.name}</span>
+            <span class="index-line">{c.line}</span>
+          </span>
+          <span class="index-arr" aria-hidden="true">→</span>
+        </a>
+      ))}
+    </nav>
+  </div>
+</Base>

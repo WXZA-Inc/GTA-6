@@ -1,0 +1,40 @@
+---
+import { getCollection } from 'astro:content';
+import ItemPage from '../../components/ItemPage.astro';
+import { playlist } from '../../data/site';
+
+export async function getStaticPaths() {
+  const topics = (await getCollection('topics')).sort((a, b) => a.data.order - b.data.order);
+  return topics.map((t, i) => ({
+    params: { slug: t.id },
+    props: { entry: t, prev: topics[i - 1] ?? null, next: topics[i + 1] ?? null, all: topics },
+  }));
+}
+const { entry, prev, next, all } = Astro.props;
+const d = entry.data;
+const rail = all.map((t) => ({ slug: t.id, name: t.data.name, num: String(t.data.order).padStart(2, '0'), href: `/mechanics/${t.id}/` }));
+---
+<ItemPage
+  title={`${d.title} | Vice Capital`}
+  description={d.answer.slice(0, 160)}
+  chapter="mechanics"
+  hubName="Master the Mechanics"
+  hubHref="/mechanics/"
+  itemName={d.name}
+  answerLabel="The answer"
+  answer={d.answer}
+  episode={d.episode}
+  statusLine={d.status === 'posted' ? `Posted ${d.postedAt}` : d.status === 'ready' ? 'Built, queued on WASTED' : 'Site answer'}
+  steps={d.steps}
+  body={d.body}
+  shortId={d.shortId}
+  youtubeUrl={d.youtubeUrl}
+  status={d.status}
+  railTitle="How It Works · Topics"
+  rail={rail}
+  currentSlug={entry.id}
+  prev={prev ? { label: prev.data.name, href: `/mechanics/${prev.id}/` } : null}
+  next={next ? { label: next.data.name, href: `/mechanics/${next.id}/` } : null}
+  playlistDoor={{ label: 'Gameplay Moments playlist', href: playlist('PLe_-VEiNm1Vk') }}
+  datePublished={d.postedAt || undefined}
+/>

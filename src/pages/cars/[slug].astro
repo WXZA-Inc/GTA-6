@@ -1,0 +1,40 @@
+---
+import { getCollection } from 'astro:content';
+import ItemPage from '../../components/ItemPage.astro';
+import { playlist } from '../../data/site';
+
+export async function getStaticPaths() {
+  const vehicles = (await getCollection('vehicles')).sort((a, b) => a.data.order - b.data.order);
+  return vehicles.map((v, i) => ({
+    params: { slug: v.id },
+    props: { entry: v, prev: vehicles[i - 1] ?? null, next: vehicles[i + 1] ?? null, all: vehicles },
+  }));
+}
+const { entry, prev, next, all } = Astro.props;
+const d = entry.data;
+const rail = all.map((v) => ({ slug: v.id, name: v.data.name, num: String(v.data.order).padStart(2, '0'), href: `/cars/${v.id}/` }));
+---
+<ItemPage
+  title={`${d.title} | Vice Capital`}
+  description={d.answer.slice(0, 160)}
+  chapter="cars"
+  hubName="Get the Cars"
+  hubHref="/cars/"
+  itemName={d.name}
+  answerLabel="The steal"
+  answer={d.answer}
+  episode={d.episode}
+  statusLine={d.status === 'posted' ? `Posted ${d.postedAt}` : 'Steal Every Car register'}
+  steps={d.steps}
+  body={d.body}
+  shortId={d.shortId}
+  youtubeUrl={d.youtubeUrl}
+  status={d.status}
+  railTitle="Steal Every Car · The register"
+  rail={rail}
+  currentSlug={entry.id}
+  prev={prev ? { label: prev.data.name, href: `/cars/${prev.id}/` } : null}
+  next={next ? { label: next.data.name, href: `/cars/${next.id}/` } : null}
+  playlistDoor={{ label: 'Steal Every Car playlist', href: playlist('PLG0GaI_HEuGk') }}
+  datePublished={d.postedAt || undefined}
+/>

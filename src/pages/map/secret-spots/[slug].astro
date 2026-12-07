@@ -1,0 +1,39 @@
+---
+import { getCollection } from 'astro:content';
+import ItemPage from '../../../components/ItemPage.astro';
+import { playlist } from '../../../data/site';
+
+export async function getStaticPaths() {
+  const spots = (await getCollection('spots')).sort((a, b) => a.data.order - b.data.order);
+  return spots.map((s, i) => ({
+    params: { slug: s.id },
+    props: { entry: s, prev: spots[i - 1] ?? null, next: spots[i + 1] ?? null, all: spots },
+  }));
+}
+const { entry, prev, next, all } = Astro.props;
+const d = entry.data;
+const rail = all.map((s) => ({ slug: s.id, name: s.data.name, num: String(s.data.order).padStart(2, '0'), href: `/map/secret-spots/${s.id}/` }));
+---
+<ItemPage
+  title={`${d.title} | Vice Capital`}
+  description={d.answer.slice(0, 160)}
+  chapter="map"
+  hubName="Know the Map"
+  hubHref="/map/"
+  itemName={d.name}
+  answerLabel="The spot"
+  answer={d.answer}
+  episode={d.episode}
+  statusLine="Secret Spot register · lands on WASTED first"
+  steps={d.steps}
+  body={d.body}
+  shortId={d.shortId}
+  youtubeUrl={d.youtubeUrl}
+  status={d.status}
+  railTitle="Secret Spot · The register"
+  rail={rail}
+  currentSlug={entry.id}
+  prev={prev ? { label: prev.data.name, href: `/map/secret-spots/${prev.id}/` } : null}
+  next={next ? { label: next.data.name, href: `/map/secret-spots/${next.id}/` } : null}
+  playlistDoor={{ label: 'Cars & Map Tours playlist', href: playlist('PLSxXWmRttrRQ') }}
+/>

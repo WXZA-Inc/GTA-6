@@ -1,0 +1,44 @@
+---
+import { getCollection } from 'astro:content';
+import ItemPage from '../../../components/ItemPage.astro';
+import { playlist } from '../../../data/site';
+
+export async function getStaticPaths() {
+  const myths = (await getCollection('myths')).sort((a, b) => a.data.order - b.data.order);
+  return myths.map((m, i) => ({
+    params: { slug: m.id },
+    props: { entry: m, prev: myths[i - 1] ?? null, next: myths[i + 1] ?? null, all: myths },
+  }));
+}
+const { entry, prev, next, all } = Astro.props;
+const d = entry.data;
+const stamp = d.verdict === 'Busted' ? 'stamp-busted' : d.verdict === 'Confirmed' ? 'stamp-confirmed' : 'stamp-mixed';
+const rail = all.map((m) => ({ slug: m.id, name: m.data.claim, num: String(m.data.order).padStart(2, '0'), href: `/mechanics/myth-check/${m.id}/` }));
+---
+<ItemPage
+  title={`${d.title} | Vice Capital`}
+  description={d.answer.slice(0, 160)}
+  chapter="mechanics"
+  hubName="Master the Mechanics"
+  hubHref="/mechanics/"
+  itemName={d.claim}
+  answerLabel="The verdict"
+  answer={d.answer}
+  verdict={d.verdict.toUpperCase()}
+  stampClass={stamp}
+  episode={d.episode}
+  statusLine={d.status === 'posted' ? `Posted ${d.postedAt}` : 'Built, queued on WASTED'}
+  steps={d.steps}
+  body={d.body}
+  shortId={d.shortId}
+  youtubeUrl={d.youtubeUrl}
+  status={d.status}
+  railTitle="Myth Check · The register"
+  rail={rail}
+  currentSlug={entry.id}
+  prev={prev ? { label: prev.data.claim, href: `/mechanics/myth-check/${prev.id}/` } : null}
+  next={next ? { label: next.data.claim, href: `/mechanics/myth-check/${next.id}/` } : null}
+  playlistDoor={{ label: 'Gameplay Moments playlist', href: playlist('PLe_-VEiNm1Vk') }}
+  faq={{ q: d.title.replace(/\s*\|\s*Vice Capital$/, ''), a: d.answer }}
+  datePublished={d.postedAt || undefined}
+/>

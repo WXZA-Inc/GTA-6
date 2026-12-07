@@ -1,0 +1,12 @@
+{
+  "key": "legal-disclaimer",
+  "src": "public/legal/disclaimer/index.html",
+  "path": "/legal/disclaimer/",
+  "kind": "legal",
+  "chapter": "",
+  "title": "Disclaimer | Vice Capital",
+  "description": "Vice Capital is for information and entertainment only and is not financial advice. Independent, unofficial, not affiliated with Rockstar Games or Take-Two Interactive.",
+  "datePublished": "",
+  "dateModified": "2026-07-17",
+  "bodyHtml": "<header class=\"art-head\">\n<p class=\"kicker\">Legal</p>\n<h1>Disclaimer</h1>\n<p class=\"meta\">Last updated <time datetime=\"2026-07-17\">July 17, 2026</time></p>\n</header>\n\n<h2>Not financial advice</h2>\n<p>All content on Vice Capital is provided for general informational and entertainment purposes only. It does not constitute financial, investment, tax, or legal advice, and it is not a recommendation to buy or sell any security, including Take-Two Interactive (TTWO). We are not registered investment advisers. Investing involves risk, including possible loss of principal. Always do your own research and consult a licensed professional before making financial decisions.</p>\n<h2>Market data</h2>\n<p>Stock prices, analyst targets, and related figures are snapshots as of the dates shown and may be delayed or out of date. Do not rely on them for trading decisions; verify with your broker or a live data source.</p>\n<h2>Forward-looking statements</h2>\n<p>Content about GTA 6 includes projections, leaks, and estimates that may be incomplete or incorrect. Release dates, features, and pricing can change. We distinguish confirmed information from speculation where possible, but make no guarantee of accuracy.</p>\n<h2>In-game strategies</h2>\n<p>Any in-game guidance is for entertainment. We do not endorse violating any game's Terms of Service. We explicitly do not promote cheating, exploits, real-money trading, or account sales.</p>\n<h2>Affiliate links</h2>\n<p>Some links may be affiliate links, meaning we could earn a commission at no extra cost to you. This never changes our editorial coverage.</p>\n<h2>No affiliation</h2>\n<p>Vice Capital is an independent, unofficial fan project. It is not affiliated with, endorsed by, or sponsored by Rockstar Games, Take-Two Interactive, or any related entity. All trademarks belong to their respective owners.</p>\n<p class=\"note\">Questions: <a href=\"mailto:hello@gta6.wxza.net\">hello@gta6.wxza.net</a>.</p>"
+}
