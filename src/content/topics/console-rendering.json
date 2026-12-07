@@ -1,0 +1,20 @@
+{
+  "name": "Rendering, console by console",
+  "order": 4,
+  "title": "GTA 6 Resolution and Frame Rate on Every Console",
+  "answer": "Every console targets 30 frames per second. PlayStation 5 and Xbox Series X render at 1440p, upscaled to 4K. PlayStation 5 Pro renders at 1440p with PSSR2. Xbox Series S renders at 720p, upscaled to 1080p.",
+  "steps": [],
+  "body": [
+    "PlayStation 5: 1440p, upscaled to 4K, 30 fps.",
+    "PlayStation 5 Pro: 1440p with PSSR2, 30 fps.",
+    "Xbox Series X: 1440p, upscaled to 4K, 30 fps.",
+    "Xbox Series S: 720p to 1080p, 30 fps.",
+    "Source: Rockstar’s tech team via Wccftech, corroborated by Digital Foundry."
+  ],
+  "shortId": "",
+  "youtubeUrl": "",
+  "status": "site",
+  "postedAt": "",
+  "durationSec": 0,
+  "episode": ""
+}

@@ -1,0 +1,41 @@
+---
+import { getCollection } from 'astro:content';
+import ItemPage from '../../components/ItemPage.astro';
+import { playlist } from '../../data/site';
+
+export async function getStaticPaths() {
+  const methods = (await getCollection('methods')).sort((a, b) => a.data.order - b.data.order);
+  return methods.map((m, i) => ({
+    params: { slug: m.id },
+    props: { entry: m, prev: methods[i - 1] ?? null, next: methods[i + 1] ?? null, all: methods },
+  }));
+}
+const { entry, prev, next, all } = Astro.props;
+const d = entry.data;
+const rail = all.map((m) => ({ slug: m.id, name: m.data.name, num: String(m.data.order).padStart(2, '0'), href: `/money/${m.id}/` }));
+---
+<ItemPage
+  title={`${d.title} | Vice Capital`}
+  description={d.answer.slice(0, 160)}
+  chapter="money"
+  hubName="Make Money"
+  hubHref="/money/"
+  itemName={d.name}
+  answerLabel="The method"
+  answer={d.answer}
+  figure={d.payout}
+  episode={d.episode}
+  statusLine={d.status === 'posted' ? `Posted ${d.postedAt}` : 'Money Method register'}
+  steps={d.steps}
+  body={d.body}
+  shortId={d.shortId}
+  youtubeUrl={d.youtubeUrl}
+  status={d.status}
+  railTitle="Money Method · The register"
+  rail={rail}
+  currentSlug={entry.id}
+  prev={prev ? { label: prev.data.name, href: `/money/${prev.id}/` } : null}
+  next={next ? { label: next.data.name, href: `/money/${next.id}/` } : null}
+  playlistDoor={{ label: 'Money & Loot playlist', href: playlist('PLDDl-Bcc4IR4') }}
+  datePublished={d.postedAt || undefined}
+/>

@@ -1,0 +1,22 @@
+---
+import ttwo from '../data/ttwo.json';
+---
+<div class="flesh-panel reveal" style="padding:1.5rem;">
+  <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0.75rem;">
+    <h3 style="font-size:1.25rem;font-weight:900;">Take-Two Interactive · TTWO · NASDAQ</h3>
+    <span class="rec" style="font-size:11px;color:var(--muted-on-flesh);">Snapshot · As of {ttwo.asOf}</span>
+  </div>
+  <div class="stat-grid">
+    {ttwo.rows.map((s) => (
+      <div>
+        <p class="rec stat-k">{s.k}</p>
+        <p class="stat-v">{s.v}</p>
+        <p class="stat-sub">{s.sub}</p>
+      </div>
+    ))}
+  </div>
+  <p style="margin-top:1.5rem;font-size:0.875rem;color:var(--muted-on-flesh);">
+    {ttwo.note}{' '}
+    <a href="/guides/how-to-invest-in-gta-6-ttwo-stock/" class="door-link" style="display:inline-flex;color:var(--seed);text-decoration:underline;text-underline-offset:4px;">Read the full TTWO guide</a>
+  </p>
+</div>

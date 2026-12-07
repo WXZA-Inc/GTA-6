@@ -1,0 +1,5 @@
+---
+import GuidePage from '../components/GuidePage.astro';
+import guide from '../data/guides/by-wxza-inc.json';
+---
+<GuidePage guide={guide} crumbParent={{ label: 'Vice Capital', href: '/' }} crumbCurrent="By WXZA Inc." />

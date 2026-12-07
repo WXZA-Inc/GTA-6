@@ -1,0 +1,104 @@
+---
+import Base from '../layouts/Base.astro';
+import { CHAPTERS, CHANNEL } from '../data/site';
+import nowEntries from '../data/now.json';
+import counts from '../data/counts.json';
+
+const FIGURES: Record<string, string> = {
+  now: 'Dec 10',
+  start: '212 GB',
+  money: '$5,000',
+  cars: '11 guides',
+  map: '6 regions',
+  mechanics: '5 tests',
+  residents: '8 people',
+  wasted: `${counts.postedTotal} Shorts`,
+};
+const FACTS = [
+  'Launched Thu Nov 19, 2026',
+  '$3.79B sold on day one',
+  'Metacritic 99',
+  'No online mode. Story mode is the game.',
+  'Up to 212 GB install',
+  '55 offline trophies',
+  'Story runs 50 to 90 hours',
+  'Title Update 930.087.001, Nov 30',
+  'The Game Awards, Dec 10, 7:30 PM ET',
+  'Justice, the original score, Dec 11',
+  `${counts.postedTotal} Shorts on WASTED`,
+];
+const strip = nowEntries.slice(0, 3);
+---
+<Base
+  title="Vice Capital: The GTA VI Field Manual: Money, Cars, Map, Mechanics"
+  description="The field manual for succeeding in GTA VI: start right, make money, get the cars, know the map, master the mechanics. Verified facts only, companion to the WASTED channel. GTA VI launched November 19, 2026."
+>
+  <section class="hero">
+    <img src="/hero-bg.jpg" alt="GTA VI key art: Jason and Lucia in Vice City at dusk" loading="eager" fetchpriority="high" decoding="async" class="hero-bg" />
+    <div class="hero-shade"></div>
+    <div class="wrap hero-in">
+      <p class="rec" style="font-size:11px;color:var(--juice-soft);">Vice Capital · A field manual for Grand Theft Auto VI</p>
+      <h1>You just landed in Leonida. Read this before you walk out the door.</h1>
+      <p class="lead lead-lg" style="margin-top:1.5rem;">
+        Everything a new arrival needs to know to succeed in GTA VI: start right, make money,
+        get the cars, know the map, master the mechanics. Every figure on this site is verified:
+        official material, or demonstrated on screen by the WASTED channel.
+      </p>
+      <div class="ticker" style="margin-top:2.25rem;" role="marquee" aria-label="Verified facts about GTA VI">
+        <div class="ticker-track">
+          {[0, 1].map((copy) => (
+            <div class="ticker-group" aria-hidden={copy === 1 ? 'true' : undefined}>
+              {FACTS.map((f) => (
+                <span style="display:flex;align-items:center;gap:2.75rem;">
+                  <span class="rec tnum ticker-item">{f}</span>
+                  <span class="ticker-dot" aria-hidden="true"></span>
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <nav style="margin-top:3rem;" aria-label="Contents">
+        <p class="rec" style="font-size:11px;color:var(--faint-on-skin);margin-bottom:0.5rem;">Contents · Eight chapters</p>
+        {CHAPTERS.map((c) => (
+          <a href={c.href} class="index-row">
+            <span class="chapter-num" style="font-size:1.25rem;">{c.n}</span>
+            <span>
+              <span class="index-name">{c.name}</span>
+              <span class="index-line">{c.line} · {c.id === 'wasted' ? (
+                <span class="tnum count-up" style="color:var(--juice-soft);" data-count-to={counts.postedTotal} data-suffix=" Shorts">{FIGURES[c.id]}</span>
+              ) : (
+                <span class="tnum" style="color:var(--juice-soft);">{FIGURES[c.id]}</span>
+              )}</span>
+            </span>
+            <span class="index-arr" aria-hidden="true">→</span>
+          </a>
+        ))}
+      </nav>
+    </div>
+  </section>
+
+  <section class="sec-band">
+    <div class="wrap sec" style="padding-block:3.5rem;">
+      <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:1rem;">
+        <h2 style="font-size:1.5rem;font-weight:900;"><span class="live-dot" aria-hidden="true"></span>Latest in the log</h2>
+        <a href="/now/" class="door-link">The full log <span class="arr">→</span></a>
+      </div>
+      <div class="stagger" style="margin-top:1rem;">
+        {strip.map((e) => (
+          <div class="log-row">
+            <div>
+              <h3 style="font-size:1.125rem;font-weight:700;">{e.item}</h3>
+              <p class="rr-detail" style="margin-top:0.25rem;font-size:0.875rem;line-height:1.6;color:var(--muted-on-skin);max-width:42rem;">{e.detail}</p>
+            </div>
+            <span class="rec tnum lr-date">{e.display}</span>
+          </div>
+        ))}
+      </div>
+      <p style="margin-top:2rem;font-size:0.875rem;color:var(--muted-on-skin);">
+        The living edition is the channel: <a href={CHANNEL} target="_blank" rel="noreferrer" class="text-link">WASTED posts GTA 6 tips, answers and secrets from Leonida every day</a>.
+      </p>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,77 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ChapterHead from '../../components/ChapterHead.astro';
+import { playlist } from '../../data/site';
+
+const vehicles = (await getCollection('vehicles')).sort((a, b) => a.data.order - b.data.order);
+const GARAGE = [
+  { name: 'Vapid Stanier', img: '/manual/garage/stanier.jpg', source: 'Official still · Vintage Vice City Pack' },
+  { name: 'Grotti Cheetah', img: '/manual/garage/cheetah.jpg', source: 'Official still · Ultimate Edition' },
+  { name: 'Vapid Ganado', img: '/manual/garage/ganado.jpg', source: 'Official still · Ultimate Edition' },
+  { name: 'Squalo', img: '/manual/garage/squalo.jpg', source: 'Official still · Ultimate Edition' },
+];
+const jsonLd = [{
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://gta6.wxza.net/' },
+    { '@type': 'ListItem', position: 2, name: 'Get the Cars', item: 'https://gta6.wxza.net/cars/' },
+  ],
+}, {
+  '@context': 'https://schema.org', '@type': 'ItemList',
+  itemListElement: vehicles.map((v, i) => ({
+    '@type': 'ListItem', position: i + 1, name: v.data.name,
+    url: `https://gta6.wxza.net/cars/${v.id}/`,
+  })),
+}];
+---
+<Base
+  title="Get the Cars: Every GTA 6 Steal, in the Order Players Watch Them | Vice Capital"
+  description="The Steal Every Car register: 11 GTA 6 vehicle guides in view order, from the Coquette D10 for Randy to the Pegassi Splattered Vitello, each with its steps and its Short. Plus the filename-verified garage."
+  chapter="cars"
+  jsonLd={jsonLd}
+>
+  <div class="wrap sec">
+    <nav class="crumbs rec" aria-label="Breadcrumb">
+      <a href="/">Home</a><span aria-hidden="true">/</span>
+      <span aria-current="page">Get the Cars</span>
+    </nav>
+    <ChapterHead n="03" title="Get the Cars" figure="11 guides" count={{ to: 11, suffix: ' guides' }} line="Vehicle guides are what players search for by exact name, and they are the channel's most-watched work. The Steal Every Car register runs in view order: start at the top and take them in sequence. Open any car for the full method." />
+    <div class="stagger">
+      {vehicles.map((v) => (
+        <div class="register-row">
+          <div style="display:flex;align-items:baseline;gap:1rem;">
+            <span class="chapter-num">{String(v.data.order).padStart(2, '0')}</span>
+            <div>
+              <h2 class="rr-name"><a href={`/cars/${v.id}/`}>{v.data.name}</a></h2>
+              <p class="rr-detail">{v.data.note}</p>
+            </div>
+          </div>
+          <a href={v.data.youtubeUrl} target="_blank" rel="noreferrer" class="watch-link">
+            <span class="play">▶</span> Watch the steal
+          </a>
+        </div>
+      ))}
+    </div>
+    <a href={playlist('PLG0GaI_HEuGk')} target="_blank" rel="noreferrer" class="door-link reveal" style="margin-top:2rem;">
+      Play the whole series: Steal Every Car in GTA 6 <span class="arr">→</span>
+    </a>
+
+    <h2 class="reveal" style="margin-top:4rem;font-size:1.5rem;font-weight:900;">The verified garage</h2>
+    <p class="lead reveal" style="margin-top:0.75rem;font-size:0.875rem;">
+      Four vehicles whose names are verified against official Rockstar filenames, shown in official
+      stills. No year badges appear here: they are not verified, so they do not ship.
+    </p>
+    <div class="grid-cards cols-2" style="margin-top:2rem;">
+      {GARAGE.map((g) => (
+        <figure class="plate reveal">
+          <img src={g.img} alt={`${g.name}, official Rockstar still`} loading="lazy" decoding="async" style="aspect-ratio:16/9;width:100%;object-fit:cover;" />
+          <figcaption>
+            <span style="font-weight:700;">{g.name}</span>
+            <span class="rec" style="font-size:10px;color:var(--faint-on-skin);">{g.source}</span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</Base>

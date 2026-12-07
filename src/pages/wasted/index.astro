@@ -1,0 +1,68 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChapterHead from '../../components/ChapterHead.astro';
+import { CHANNEL, STEMS, PLAYLISTS, playlist } from '../../data/site';
+import counts from '../../data/counts.json';
+import latest from '../../data/latest.json';
+
+const jsonLd = [{
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://gta6.wxza.net/' },
+    { '@type': 'ListItem', position: 2, name: 'Watch WASTED', item: 'https://gta6.wxza.net/wasted/' },
+  ],
+}];
+const catLabel = (c: string) => c.replace(/-/g, ' ');
+---
+<Base
+  title="Watch WASTED: The GTA 6 Channel Behind This Manual | Vice Capital"
+  description={`WASTED posts GTA 6 tips, answers and secrets from Leonida every day: ${counts.postedTotal} Shorts so far, in eight numbered series. Every register in this manual is an episode first.`}
+  chapter="wasted"
+  jsonLd={jsonLd}
+>
+  <div class="wrap sec">
+    <nav class="crumbs rec" aria-label="Breadcrumb">
+      <a href="/">Home</a><span aria-hidden="true">/</span>
+      <span aria-current="page">Watch WASTED</span>
+    </nav>
+    <ChapterHead n="07" title="Watch WASTED" figure={`${counts.postedTotal} Shorts`} count={{ to: counts.postedTotal, suffix: ' Shorts' }} line="This manual is the printed edition of the WASTED channel. Every Short is a numbered episode of a named series, and every register in these chapters is an episode first. WASTED posts GTA 6 tips, answers and secrets from Leonida every day. Subscribe so you do not miss the next one." />
+    <a href={CHANNEL} target="_blank" rel="noreferrer" class="btn-juice big reveal">Watch WASTED on YouTube</a>
+
+    <h2 class="reveal" style="margin-top:4rem;font-size:1.5rem;font-weight:900;">The series</h2>
+    <div class="stagger" style="margin-top:1rem;">
+      {STEMS.map((s) => (
+        <div class="register-row">
+          <p style="font-size:1.125rem;font-weight:700;">{s.name}</p>
+          <span style="font-size:0.875rem;color:var(--muted-on-skin);">{s.what}</span>
+        </div>
+      ))}
+    </div>
+
+    <h2 class="reveal" style="margin-top:4rem;font-size:1.5rem;font-weight:900;">Latest episodes</h2>
+    <div class="stagger" style="margin-top:1rem;">
+      {latest.map((e: any) => (
+        <div class="register-row">
+          <div>
+            <h3 class="rr-name"><a href={e.url} target="_blank" rel="noreferrer">{e.title}</a></h3>
+            <p class="rr-detail" style="text-transform:capitalize;">{catLabel(e.category)}</p>
+          </div>
+          <span class="rec tnum" style="font-size:12px;color:var(--juice-soft);">{e.date}</span>
+        </div>
+      ))}
+    </div>
+    <p class="rec reveal" style="margin-top:0.75rem;font-size:11px;color:var(--faint-on-skin);">
+      {counts.postedTotal} Shorts posted in total · Trailers &amp; Reveals {counts.postedByCategory['trailers-and-reveals']} · Gameplay Moments {counts.postedByCategory['gameplay-moments']} · Cars &amp; Map Tours {counts.postedByCategory['cars-and-map-tours']} · Funny Fails {counts.postedByCategory['funny-fails']} · Money &amp; Loot {counts.postedByCategory['money-and-loot']}
+    </p>
+
+    <h2 class="reveal" style="margin-top:4rem;font-size:1.5rem;font-weight:900;">The playlists</h2>
+    <div class="grid-cards cols-3" style="margin-top:1.5rem;">
+      {PLAYLISTS.map((pl) => (
+        <a href={playlist(pl.id)} target="_blank" rel="noreferrer" class="plate reveal" style="text-decoration:none;padding:1.25rem;background:var(--skin-2);">
+          <span style="display:block;font-weight:700;font-size:1.125rem;">{pl.name}</span>
+          <span style="display:block;margin-top:0.25rem;font-size:0.875rem;color:var(--muted-on-skin);">{pl.desc}</span>
+          <span class="watch-link" style="margin-top:0.75rem;"><span class="play">▶</span> Play on YouTube</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</Base>

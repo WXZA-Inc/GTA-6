@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChapterHead from '../../components/ChapterHead.astro';
+import { GUIDES } from '../../data/site';
+
+const jsonLd = [{
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://gta6.wxza.net/' },
+    { '@type': 'ListItem', position: 2, name: 'Guides', item: 'https://gta6.wxza.net/guides/' },
+  ],
+}];
+---
+<Base
+  title="GTA 6 Guides: Release Date, PC, Money, Map, Trailers and TTWO | Vice Capital"
+  description="The long-form Vice Capital guides: GTA 6 release date and editions, the PC question, story-mode money, the Leonida map and regions, the trailers honestly labelled, and the TTWO investor guide."
+  jsonLd={jsonLd}
+>
+  <div class="wrap sec">
+    <nav class="crumbs rec" aria-label="Breadcrumb">
+      <a href="/">Home</a><span aria-hidden="true">/</span>
+      <span aria-current="page">Guides</span>
+    </nav>
+    <ChapterHead n="G" title="The Guides" line="The long-form shelf: six guides that predate the manual and keep their URLs, now housed inside it. Each chapter of the manual links the guide that goes deepest on its subject." />
+    <nav aria-label="All guides">
+      {GUIDES.map((g, i) => (
+        <a href={g.href} class="index-row">
+          <span class="chapter-num" style="font-size:1.25rem;">{String(i + 1).padStart(2, '0')}</span>
+          <span>
+            <span class="index-name" style="font-size:1.125rem;">{g.name}</span>
+            <span class="index-line">{g.desc}</span>
+          </span>
+          <span class="index-arr" aria-hidden="true">→</span>
+        </a>
+      ))}
+    </nav>
+    <p class="lead" style="margin-top:2.5rem;font-size:0.875rem;">
+      Looking for a method instead of a guide? The registers are the fast doors:
+      <a href="/money/" class="text-link">Make Money</a>,
+      <a href="/cars/" class="text-link">Get the Cars</a>,
+      <a href="/map/" class="text-link">Know the Map</a>,
+      <a href="/mechanics/" class="text-link">Master the Mechanics</a>.
+    </p>
+  </div>
+</Base>

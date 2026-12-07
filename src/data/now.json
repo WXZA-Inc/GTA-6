@@ -1,0 +1,50 @@
+[
+  {
+    "date": "2026-12-10",
+    "display": "Dec 10",
+    "item": "The Game Awards",
+    "detail": "GTA VI live performance expected. Thursday, 7:30 PM ET.",
+    "link": "",
+    "linkLabel": ""
+  },
+  {
+    "date": "2026-12-11",
+    "display": "Dec 11",
+    "item": "Justice: the original score",
+    "detail": "30 tracks. The adaptive score from the game, released as an album.",
+    "link": "",
+    "linkLabel": ""
+  },
+  {
+    "date": "2026-12-07",
+    "display": "Dec 7",
+    "item": "MYTH CHECK opens: two verdicts in one day",
+    "detail": "Can you derail the train? Busted. Can you flatten a car? Confirmed. Both tested on screen and posted.",
+    "link": "/mechanics/",
+    "linkLabel": "Read the verdicts"
+  },
+  {
+    "date": "2026-12-07",
+    "display": "Dec 7",
+    "item": "The Album hits No. 1",
+    "detail": "GTA 6: The Album tops the Billboard 200. 34 tracks on the album; the Deluxe Edition adds 23 more, 57 in total.",
+    "link": "",
+    "linkLabel": ""
+  },
+  {
+    "date": "2026-11-30",
+    "display": "Nov 30",
+    "item": "Title Update 930.087.001",
+    "detail": "The latest patch. Check your install is current before you chase a method.",
+    "link": "",
+    "linkLabel": ""
+  },
+  {
+    "date": "2026-11-19",
+    "display": "Nov 19",
+    "item": "Day one, for the record",
+    "detail": "$3.79B in retail sales and 32.5M pre-release units. Take-Two called it the highest rated game of all time.",
+    "link": "",
+    "linkLabel": ""
+  }
+]

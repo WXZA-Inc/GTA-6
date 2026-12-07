@@ -1,0 +1,5 @@
+---
+import GuidePage from '../../components/GuidePage.astro';
+import guide from '../../data/guides/legal-privacy.json';
+---
+<GuidePage guide={guide} crumbParent={{ label: 'Vice Capital', href: '/' }} crumbCurrent="Privacy" />

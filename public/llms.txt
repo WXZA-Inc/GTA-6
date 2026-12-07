@@ -1,17 +1,79 @@
 # Vice Capital
 
-> Independent GTA VI (Grand Theft Auto 6) intelligence: the TTWO stock angle, the in-game
-> economy, and the content economy around the November 19, 2026 launch. Unofficial fan
-> project; not affiliated with Rockstar Games or Take-Two Interactive. Not financial advice.
+> The GTA VI field manual: what a player needs to know to succeed in Leonida. Start right,
+> make money, get the cars, know the map, master the mechanics, know the residents.
+> Verified facts only: official Rockstar material, or demonstrated on screen by the
+> WASTED channel (@WASTEDonVI, 556 Shorts). Unofficial fan project; not affiliated with
+> Rockstar Games or Take-Two Interactive. Market figures are dated snapshots, not
+> financial advice. GTA VI launched Thursday, November 19, 2026 on PS5 and Xbox Series
+> X|S. There is no online mode at launch and none has been announced.
+
+## The Manual (chapters)
+- [Now](https://gta6.wxza.net/now/): The dated log of what is happening in Leonida: The Game Awards on Dec 10, 2026, the Justice score on Dec 11, Title Update 930.087.001, and the TTWO snapshot as of Dec 7, 2026.
+- [Start Right](https://gta6.wxza.net/start/): Editions ($79.99 Standard, $99.99 Ultimate), no disc in the box, up to 212 GB install, 55 offline trophies, character switching, and the five accessibility settings that make the game easier.
+- [Make Money](https://gta6.wxza.net/money/): Story-mode money methods demonstrated on screen, payouts included: house safe code 1819 ($5,000), Mud Club race ($3,000), Lombank vault, and more.
+- [Get the Cars](https://gta6.wxza.net/cars/): The Steal Every Car register: 11 vehicle guides in view order, from the Coquette D10 for Randy to the Pegassi Splattered Vitello.
+- [Know the Map](https://gta6.wxza.net/map/): Leonida's six regions (Vice City, Leonida Keys, Grassrivers, Port Gellhorn, Ambrosia, Mount Kalaga National Park), the printable map, and the Secret Spot register.
+- [Master the Mechanics](https://gta6.wxza.net/mechanics/): The Myth Check register (train derailment Busted, car flattening Confirmed, flight Confirmed, ocean Busted, depth Confirmed), fire and car physics tests, per-console rendering, best settings.
+- [Know the Residents](https://gta6.wxza.net/residents/): The eight official residents: Jason Duval, Lucia Caminos, Cal Hampton, Boobie Ike, Dre'Quan Priest, Real Dimez, Raul Bautista, Brian Heder.
+- [Watch WASTED](https://gta6.wxza.net/wasted/): The channel behind the manual: 556 Shorts in eight numbered series (Steal It, Secret Spot, Money Method, How It Works, Fact File, Myth Check, Patch Watch, Fail Fix), latest episodes and playlists.
+
+## Money register (each method proven on screen)
+- [House Safe, Code 1819](https://gta6.wxza.net/money/house-safe-code-1819/): $5,000 and a gold rifle; the code is in an email on the computer by the desk.
+- [Mud Club Race](https://gta6.wxza.net/money/mud-club-race/): $3,000 for one off-road race at the Mud Club in the Keys.
+- [First House Floor Stash](https://gta6.wxza.net/money/first-house-floor-stash/): $2,480 under the floorboards of the first house.
+- [Luxury House Gold Rifle](https://gta6.wxza.net/money/luxury-house-gold-rifle/): $2,400 for the rifle alone.
+- [Same Car, Two Prices](https://gta6.wxza.net/money/same-car-two-prices/): $10,100 versus $4,750 for the same car; where you sell decides.
+- [How to Rob People](https://gta6.wxza.net/money/how-to-rob-people/): The hidden menu method, demonstrated.
+- [Lombank Vault](https://gta6.wxza.net/money/lombank-vault/): The vault run, method only in the register.
+
+## Steal Every Car register
+- [Coquette D10 for Randy](https://gta6.wxza.net/cars/coquette-d10/)
+- [Clarion Speed Boat](https://gta6.wxza.net/cars/clarion-speed-boat/)
+- [Bravado Banshee, the Rare Car](https://gta6.wxza.net/cars/bravado-banshee/)
+- [Flying School Seaplane](https://gta6.wxza.net/cars/flying-school-seaplane/)
+- [Benefactor Schutzen](https://gta6.wxza.net/cars/benefactor-schutzen/)
+- [Charred Toros](https://gta6.wxza.net/cars/charred-toros/)
+- [Maibatsu Sanchez](https://gta6.wxza.net/cars/maibatsu-sanchez/)
+- [Progen Seaspray Emerus](https://gta6.wxza.net/cars/progen-seaspray-emerus/)
+- [Where to Find the Bravado Banshee](https://gta6.wxza.net/cars/bravado-banshee-location/)
+- [Piccia Big Cat Furia](https://gta6.wxza.net/cars/piccia-big-cat-furia/)
+- [Pegassi Splattered Vitello](https://gta6.wxza.net/cars/pegassi-splattered-vitello/)
+
+## Myth Check register
+- [Can You Derail the Train in GTA 6?](https://gta6.wxza.net/mechanics/myth-check/can-you-derail-the-train/): Busted.
+- [Can You Flatten a Car in GTA 6?](https://gta6.wxza.net/mechanics/myth-check/can-you-flatten-a-car/): Confirmed.
+- [How High Can You Fly in GTA 6?](https://gta6.wxza.net/mechanics/myth-check/how-high-can-you-fly/): Confirmed.
+- [How Far Can You Go in the Ocean in GTA 6?](https://gta6.wxza.net/mechanics/myth-check/how-far-can-you-go-in-the-ocean/): Busted.
+- [How Deep Can You Go in GTA 6?](https://gta6.wxza.net/mechanics/myth-check/how-deep-can-you-go/): Confirmed.
+
+## Mechanics answers
+- [GTA 6 Fire Physics vs RDR2](https://gta6.wxza.net/mechanics/fire-physics-vs-rdr2/)
+- [GTA 6 vs Forza Horizon 6: Car Physics](https://gta6.wxza.net/mechanics/gta-6-vs-forza-car-physics/)
+- [GTA 6 Best Settings](https://gta6.wxza.net/mechanics/best-settings/): The five accessibility settings that make the game easier; none disables trophies.
+- [GTA 6 Console Rendering](https://gta6.wxza.net/mechanics/console-rendering/): PS5 and Series X render at 1440p upscaled to 4K; PS5 Pro uses PSSR2; Series S renders at 720p; 30 fps everywhere.
+
+## Regions
+- [Vice City](https://gta6.wxza.net/map/vice-city/), [Leonida Keys](https://gta6.wxza.net/map/leonida-keys/), [Grassrivers](https://gta6.wxza.net/map/grassrivers/), [Port Gellhorn](https://gta6.wxza.net/map/port-gellhorn/), [Ambrosia](https://gta6.wxza.net/map/ambrosia/), [Mount Kalaga National Park](https://gta6.wxza.net/map/mount-kalaga/)
+- Secret Spots: [Bravado Youga](https://gta6.wxza.net/map/secret-spots/bravado-youga-abandoned-van/), [Burning Cypher](https://gta6.wxza.net/map/secret-spots/burning-cypher/), [Sandblast Cliffhanger](https://gta6.wxza.net/map/secret-spots/sandblast-cliffhanger/)
+
+## Residents
+- [Jason Duval](https://gta6.wxza.net/residents/jason-duval/), [Lucia Caminos](https://gta6.wxza.net/residents/lucia-caminos/), [Cal Hampton](https://gta6.wxza.net/residents/cal-hampton/), [Boobie Ike](https://gta6.wxza.net/residents/boobie-ike/), [Dre'Quan Priest](https://gta6.wxza.net/residents/drequan-priest/), [Real Dimez](https://gta6.wxza.net/residents/real-dimez/), [Raul Bautista](https://gta6.wxza.net/residents/raul-bautista/), [Brian Heder](https://gta6.wxza.net/residents/brian-heder/)
 
 ## Guides
-- [GTA 6 Release Date, Editions & Pre-Orders (2026)](https://gta6.wxza.net/guides/gta-6-release-date/): GTA 6 releases November 19, 2026 on PS5 and Xbox Series X|S. Standard $79.99, Ultimate $99.99. Pre-load opened Nov 10; GTA 6 launched November 19, 2026 and is live now. No PC version at launch — here are the full details.
-- [How to Invest in GTA 6: TTWO Stock, Targets & Catalysts (2026)](https://gta6.wxza.net/guides/how-to-invest-in-gta-6-ttwo-stock/): There is no "GTA 6 stock" — the pure-play is Take-Two Interactive (TTWO). Analyst targets (consensus mean ~$290, range $262–$330, as of Nov 19, 2026), the launch catalyst record, peripheral plays, and the risks.
-- [How to Make Money in GTA 6 Online: The Capitalist Playbook](https://gta6.wxza.net/guides/how-to-make-money-gta-6-online/): The ToS-safe way to build wealth in GTA 6 Online: own income assets early, price your time, and move first. No glitches, no modded accounts, no bans.
-- [The GTA 6 Map: All Six Regions of Leonida Explained](https://gta6.wxza.net/guides/gta-6-map-regions-leonida/): GTA 6 is set in Leonida, a Florida-inspired state nearly twice the size of GTA V. Here are all six regions — Vice City, the Keys, Grassrivers, Port Gellhorn, Ambrosia, Mount Kalaga.
-- [GTA 6 Trailers: An Extended Look & the Launch Trailer](https://gta6.wxza.net/guides/gta-6-trailer-3/): There was no GTA 6 Trailer 3 — Rockstar never released a video by that name. The final pre-launch drops were An Extended Look (August 27, 2026) and the official Launch Trailer (October 15, 2026). What they showed, and how trailer days move TTWO.
-- [Is GTA 6 Coming to PC? Expected Release Window & What We Know](https://gta6.wxza.net/guides/gta-6-pc-release/): GTA 6 launches console-only on November 19, 2026. No PC date is announced — Rockstar’s history points to late 2027–2028. The pattern, the why, and how to prepare.
+- [GTA 6 Release Date, Editions & Pre-Orders (2026)](https://gta6.wxza.net/guides/gta-6-release-date/): GTA 6 launched November 19, 2026 on PS5 and Xbox Series X|S. Standard $79.99, Ultimate $99.99.
+- [How to Invest in GTA 6: TTWO Stock, Targets & Catalysts (2026)](https://gta6.wxza.net/guides/how-to-invest-in-gta-6-ttwo-stock/): The pure play is Take-Two Interactive (TTWO). Consensus Moderate Buy, mean target $290.25, range $196 to $350, 25 analysts, as of Dec 4, 2026.
+- [How to Make Money in GTA 6: Story Mode Money, Proven on Screen](https://gta6.wxza.net/guides/how-to-make-money-gta-6-online/): GTA 6 has no online mode. Story-mode money methods demonstrated on screen by WASTED. No glitches, no invented figures.
+- [The GTA 6 Map: All Six Regions of Leonida Explained](https://gta6.wxza.net/guides/gta-6-map-regions-leonida/)
+- [GTA 6 Trailers: An Extended Look & the Launch Trailer](https://gta6.wxza.net/guides/gta-6-trailer-3/): There was no GTA 6 Trailer 3. The final pre-launch drops were An Extended Look (August 27, 2026) and the Launch Trailer (October 15, 2026).
+- [Is GTA 6 Coming to PC? Expected Release Window & What We Know](https://gta6.wxza.net/guides/gta-6-pc-release/): Console-only at launch. No PC date announced.
 
 ## Company
 - [About & methodology](https://gta6.wxza.net/about/): How we research, source, and label data.
+- [By WXZA Inc.](https://gta6.wxza.net/by-wxza-inc/)
 - [Disclaimer](https://gta6.wxza.net/legal/disclaimer/): Not financial advice; independence; data snapshots.
+- [Privacy](https://gta6.wxza.net/legal/privacy/)
+- [Terms](https://gta6.wxza.net/legal/terms/)
+
+## Watch
+- WASTED on YouTube: https://www.youtube.com/@WASTEDonVI

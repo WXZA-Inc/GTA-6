@@ -1,0 +1,36 @@
+{
+  "asOf": "Dec 7, 2026",
+  "rows": [
+    {
+      "k": "Close, Fri Dec 4",
+      "v": "$232.38",
+      "sub": "+1.39% on the day"
+    },
+    {
+      "k": "Market cap",
+      "v": "$43.50B",
+      "sub": "Take-Two Interactive"
+    },
+    {
+      "k": "52-week range",
+      "v": "$183.86–$265.94",
+      "sub": "Low to high"
+    },
+    {
+      "k": "Consensus",
+      "v": "Moderate Buy",
+      "sub": "25 analysts"
+    },
+    {
+      "k": "Mean target",
+      "v": "$290.25",
+      "sub": "MarketBeat"
+    },
+    {
+      "k": "Target range",
+      "v": "$196–$350",
+      "sub": "BofA at the top"
+    }
+  ],
+  "note": "A dated snapshot, not a live quote and not financial advice. Figures: MarketBeat consensus, refreshed Dec 4, 2026."
+}

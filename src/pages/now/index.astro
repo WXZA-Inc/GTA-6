@@ -1,0 +1,51 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChapterHead from '../../components/ChapterHead.astro';
+import TtwoPanel from '../../components/TtwoPanel.astro';
+import entries from '../../data/now.json';
+
+const jsonLd = [{
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://gta6.wxza.net/' },
+    { '@type': 'ListItem', position: 2, name: 'Now', item: 'https://gta6.wxza.net/now/' },
+  ],
+}];
+---
+<Base
+  title="Now: GTA 6 Updates, Patches and the TTWO Snapshot | Vice Capital"
+  description="The Vice Capital log: dated GTA 6 updates, the latest Title Update 930.087.001, The Game Awards on Dec 10, and the standing TTWO snapshot as of Dec 7, 2026."
+  chapter="now"
+  jsonLd={jsonLd}
+>
+  <div class="wrap sec">
+    <nav class="crumbs rec" aria-label="Breadcrumb">
+      <a href="/">Home</a><span aria-hidden="true">/</span>
+      <span aria-current="page">Now</span>
+    </nav>
+    <ChapterHead n="00" title="Now" figure="Dec 10" line="The freshness strip, as a page: what is happening in Leonida, dated and sourced, newest first. Every entry names the page it changed, so the log is also the manual's changelog." />
+    <div class="stagger">
+      {entries.map((e) => (
+        <div class="log-row">
+          <div>
+            <h2 style="font-size:1.125rem;font-weight:700;">{e.item}</h2>
+            <p style="margin-top:0.25rem;font-size:0.875rem;line-height:1.6;color:var(--muted-on-skin);max-width:42rem;">{e.detail}</p>
+            {e.link && (
+              <a href={e.link} class="watch-link" style="margin-top:0.25rem;">{e.linkLabel} <span class="play">→</span></a>
+            )}
+          </div>
+          <span class="rec tnum lr-date">{e.display}</span>
+        </div>
+      ))}
+    </div>
+
+    <div style="margin-top:3rem;">
+      <TtwoPanel />
+    </div>
+
+    <div class="reveal" style="margin-top:2.5rem;display:flex;flex-wrap:wrap;gap:0.5rem 2rem;">
+      <a href="/guides/gta-6-trailer-3/" class="door-link">The trailers, honestly labelled <span class="arr">→</span></a>
+      <a href="/guides/how-to-invest-in-gta-6-ttwo-stock/" class="door-link">The full TTWO guide <span class="arr">→</span></a>
+    </div>
+  </div>
+</Base>
